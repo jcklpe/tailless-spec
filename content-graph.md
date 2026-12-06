@@ -29,16 +29,21 @@ Every node has `id` and `type`. Presentation lives in an optional `style` object
 | `quote` | optional `citation` (spans) | blocks |
 | `pullquote` | `inline`, optional `citation` | none |
 | `image` | `asset`, optional `caption` (spans), `href` | none |
-| `gallery`, `megaGallery` | optional `caption` | `image` |
-| `group` | none | blocks |
-| `mediaText` | `asset` | blocks |
+| `gallery` | optional `caption` (`style.layout`: `"grid"` or `"masonry"`) | `image`, `video` |
+| `group` | none (`style.layout`: `"vertical"` or `"horizontal"`, optional `style.treatment` e.g. `"media-text"`) | blocks |
 | `code` | `text`, optional `language` | none |
-| `embed` | `url`, optional `provider`, `kind` | none |
-| `video` | `asset` | none |
+| `embed` | `url`, optional `provider`, `kind`, optional `caption` | none |
+| `video` | `asset`, optional `caption`, optional `poster` | none |
+| `audio` | `asset`, optional `caption` | none |
+| `file` | `asset`, optional `inline` (title spans), optional `buttonLabel`, `showDownloadButton`, `openInNewTab` | none |
+| `table` | `body` (rows of `{ cells: [{ inline, tag?, align? }] }`), optional `head`, `foot`, `caption` | none |
+| `details` | `inline` (summary spans), optional `open` | blocks |
+| `accordion` | optional `autoclose` | `accordionItem` |
+| `accordionItem` | `inline` (heading spans), optional `open`, `level` | blocks |
 | `separator` | none | none |
 | `footnotes` | optional `notes`: list of `{ id, inline }` (legacy compact form) | `footnote` |
 | `footnote` | none (optional `notes` entry migrated on expansion) | blocks |
-| `raw` | `blockName`, `attrs`, `html` (import fallback only) | none |
+| `raw` | `html` (legacy import fallback only; not creatable in editor) | none |
 
 Image alignment is `style.align` (`left`, `right`, `center`, `wide`, `full`); renderers float `left` and `right` images so that the following blocks wrap around them.
 

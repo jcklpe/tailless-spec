@@ -10,7 +10,7 @@
     "featured": "asset-medium-f167409a731c3c8c3a6358c6fe765b85",
     "children": [
       "p-from-a-recent-group",
-      "mediaText-once-there-were-brook",
+      "group-media-text",
       "heading-artist-statement",
       "p-i-began-experimenting-with",
       "p-adding-to-the-formalist",
@@ -82,17 +82,44 @@
       "style": {
         "placeholder": "Content…"
       },
-      "parent": "mediaText-once-there-were-brook"
+      "parent": "group-media-text-content"
     },
-    "mediaText-once-there-were-brook": {
-      "id": "mediaText-once-there-were-brook",
-      "type": "mediaText",
-      "asset": "asset-medium-f167409a731c3c8c3a6358c6fe765b85-",
+    "group-media-text": {
+      "id": "group-media-text",
+      "type": "group",
       "style": {
         "align": "wide",
-        "linkDestination": "none",
-        "mediaWidth": 36
+        "layout": "horizontal",
+        "treatment": "media-text",
+        "mediaPosition": "left",
+        "isStackedOnMobile": true
       },
+      "children": [
+        "group-media-text-media",
+        "group-media-text-content"
+      ]
+    },
+    "group-media-text-media": {
+      "id": "group-media-text-media",
+      "type": "group",
+      "style": {
+        "width": "36%"
+      },
+      "parent": "group-media-text",
+      "children": [
+        "image-media-text-media"
+      ]
+    },
+    "image-media-text-media": {
+      "id": "image-media-text-media",
+      "type": "image",
+      "asset": "asset-medium-f167409a731c3c8c3a6358c6fe765b85-",
+      "parent": "group-media-text-media"
+    },
+    "group-media-text-content": {
+      "id": "group-media-text-content",
+      "type": "group",
+      "parent": "group-media-text",
       "children": [
         "p-once-there-were-brook"
       ]
