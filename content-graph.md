@@ -9,7 +9,7 @@ The stored format for tailless content, schema `content-graph/0.1`. One JSON fil
   "assets": { "asset-photo": { "id": "asset-photo", "src": "https://…/photo.jpg", "alt": "…" } }
 }
 ```
-- `doc`: document metadata (`id`, `kind` such as `post` or `caseStudy`, `slug`, `title`, optional `excerpt`, `date`, `featured` asset ID) and `children`, the ordered top-level node IDs.
+- `doc`: document metadata (`id`, `kind` such as `post` or `caseStudy`, `slug`, `title`, optional `template`, optional `excerpt`, `date`, `featured` asset ID) and `children`, the ordered top-level node IDs.
 - `nodes`: a flat map from node ID to node. Nesting is expressed with `children` (ordered child IDs) and `parent` (the parent's ID; absent at top level).
 - `assets`: media referenced by nodes (`src`, `alt`, optional `width`, `height`, `kind` such as `video`, and `wpId` from the WordPress import).
 - Any other top-level field (the WordPress converter writes a `report`) is carried through saves unchanged.
@@ -30,7 +30,9 @@ Every node has `id` and `type`. Presentation lives in an optional `style` object
 | `pullquote` | `inline`, optional `citation` | none |
 | `image` | `asset`, optional `caption` (spans), `href` | none |
 | `gallery` | optional `caption` (`style.layout`: `"grid"` or `"masonry"`) | `image`, `video` |
-| `group` | none (`style.layout`: `"vertical"` or `"horizontal"`, optional `style.treatment` e.g. `"media-text"`) | blocks |
+| `group` | optional `contract`, optional `fields` (`style.layout`: `"vertical"` or `"horizontal"`, optional `style.treatment` e.g. `"media-text"`, optional `style.role`) | blocks |
+| `repeater` | `fields` (column schema `{ key, label, type, options? }[]`), `items` (row list), optional `view` (`"list"`, `"grid"`, `"specs"`, `"tabs"`), optional `contract` | optional blocks (e.g. row `paragraph` prose) |
+| `collection` | `kind` (`"post"`, `"caseStudy"`, `"page"`, etc.), optional `limit` (positive integer), optional `sort` (`"date_desc"`, `"date_asc"`, `"title"`), optional `view` (`"list"`, `"grid"`), optional `tags` | none |
 | `code` | `text`, optional `language` | none |
 | `embed` | `url`, optional `provider`, `kind`, optional `caption` | none |
 | `video` | `asset`, optional `caption`, optional `poster` | none |
